@@ -2,7 +2,6 @@
     <string name="app_name">Craigslist Design Gigs</string>
     <string name="notification_channel_fresh_name">Fresh Craigslist Listings</string>
     <string name="notification_channel_fresh_description">Notifies you every 33 minutes when new Craigslist listings appear across any section.</string>
-    <string name="notification_action_open_browser">Open on Craigslist</string>
     <string name="notification_summary_title">%1$d fresh Craigslist listings</string>
     <string name="notification_summary_more">+%1$d more new listings</string>
     <string name="notification_new_listing_title">New %1$s • %2$s</string>

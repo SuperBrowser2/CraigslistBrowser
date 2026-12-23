@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -73,7 +72,7 @@ object CraigslistNotificationHelper {
         val notificationManager = NotificationManagerCompat.from(context)
         val individualAlerts = freshAlerts.take(MAX_INDIVIDUAL_NOTIFICATIONS)
 
-        individualAlerts.forEachIndexed { index, alert ->
+        individualAlerts.forEach { alert ->
             val gig = alert.gig
             val sectionLabel = CraigslistConfig.getSectionLabel(alert.category)
             val cityName = CraigslistConfig.getCityDisplayName(gig.city)
@@ -100,24 +99,6 @@ object CraigslistNotificationHelper {
                 .setAutoCancel(true)
                 .setGroup(GROUP_KEY_FRESH)
                 .setContentIntent(openAppPendingIntent)
-
-            // Add direct browser action when URL is safe http/https
-            if (isSafeHttpUrl(gig.link)) {
-                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(gig.link)).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                val browserPendingIntent = PendingIntent.getActivity(
-                    context,
-                    (requestCode + 17 + index) and 0x7FFFFFFF,
-                    browserIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
-                builder.addAction(
-                    R.drawable.ic_notification_craigslist,
-                    context.getString(R.string.notification_action_open_browser),
-                    browserPendingIntent
-                )
-            }
 
             try {
                 notificationManager.notify(requestCode, builder.build())
@@ -203,10 +184,5 @@ object CraigslistNotificationHelper {
             ),
             category = category
         )
-    }
-
-    private fun isSafeHttpUrl(url: String): Boolean {
-        val lower = url.trim().lowercase()
-        return lower.startsWith("https://") || lower.startsWith("http://")
     }
 }
