@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Craigslist Design Gigs</string>
+    <string name="notification_channel_fresh_name">Fresh Craigslist Listings</string>
+    <string name="notification_channel_fresh_description">Notifies you every 33 minutes when new Craigslist listings appear across any section.</string>
+    <string name="notification_action_open_browser">Open on Craigslist</string>
+    <string name="notification_summary_title">%1$d fresh Craigslist listings</string>
+    <string name="notification_summary_more">+%1$d more new listings</string>
+    <string name="notification_new_listing_title">New %1$s • %2$s</string>
+    <string name="background_sync_title">Background Alerts</string>
+    <string name="background_sync_subtitle">Check every Craigslist region and section every 33 minutes and notify when fresh listings appear.</string>
+    <string name="background_sync_toggle_title">Check every 33 minutes</string>
+    <string name="background_sync_toggle_desc">Remembers seen listings locally and alerts only for newly posted ones.</string>
+    <string name="background_sync_check_now">Check Now</string>
+    <string name="background_sync_allow_notifications">Allow Notifications</string>
+    <string name="background_sync_permission_hint">Notification permission is off. Enable it to receive fresh Craigslist alerts.</string>
+    <string name="background_sync_remembered_count">Remembered: %1$d listings</string>
+    <string name="background_sync_last_check_never">Last check: Not run yet</string>
+    <string name="background_sync_last_check_value">Last check: %1$s (%2$d fresh)</string>
+    <string name="background_sync_status_queued">Background check started…</string>
+    <string name="background_sync_enabled_toast">Background alerts scheduled every 33 minutes</string>
+    <string name="background_sync_disabled_toast">Background alerts paused</string>
+</resources>
